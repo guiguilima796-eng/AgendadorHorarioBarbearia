@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: AgendadorDeHorario
+  #Banco (os valores padrao batem com o docker-compose.yml)
+  datasource:
+   url: jdbc:postgresql://localhost:${DB_PORT:5433}/${DB_NAME:agendador}
+   username: ${DB_USER:agendador}
+   password: ${DB_PASSWORD:agendador123}
+
+  # JPA ("update" serve para desenvolvimento; depois troque por Flyway)
+  jpa:
+    hibernate:
+      ddl-auto: update
+  spring.jpa.show-sql: true
+  spring.jpa.open-in-view: false
+
+  # Erros no formato ProblemDetail, como descrito no contrato
+  spring.mvc.problemdetails.enabled: true
